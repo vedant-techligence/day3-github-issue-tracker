@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Issue Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+
+  <body>
+    <div class="topbar">
+      <div class="brand">GitHub Issue Tracker</div>
+
+      <form id="searchForm" class="search-row">
+        <label class="url-label">GitHub repo</label>
+        <input
+          id="repoInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="fetchBtn" type="submit">Go</button>
+      </form>
+    </div>
+
+    <div id="errorBox" class="error-box hidden">
+      <span id="errorText"></span>
+      <button id="errorClose">×</button>
+    </div>
+
+    <div id="repoStrip" class="repo-strip hidden">
+      <img id="repoAvatar" src="" alt="" />
+
+      <div class="repo-info">
+        <strong id="repoName"></strong>
+        <span id="repoDesc"></span>
+      </div>
+
+      <div class="repo-nums">
+        <span>★ <b id="numStars"></b></span>
+        <span>⑂ <b id="numForks"></b></span>
+        <span>◎ <b id="numOpen"></b> open</span>
+      </div>
+    </div>
+
+    <div id="filterRow" class="filter-row hidden">
+      <input
+        id="filterInput"
+        type="text"
+        placeholder="Filter by title, label, or assignee…"
+      />
+
+      <button id="clearBtn" class="clear-btn hidden">Clear</button>
+    </div>
+
+    <div class="board">
+      <div class="col">
+        <div class="col-head">
+          <span class="col-pip pip-open"></span>
+          Open
+          <span class="col-num" id="cntOpen">0</span>
+        </div>
+
+        <div
+          class="col-body"
+          id="listOpen"
+          data-dropzone="open"
+          ondragover="event.preventDefault()"
+          ondrop="handleDrop(event)"
+        >
+          <p class="empty-note" id="emptyOpen">Search a repo to load issues.</p>
+        </div>
+
+        <div class="col-foot hidden" id="footOpen">
+          <button class="load-more-btn" id="loadMoreOpen">Load more</button>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="col-head">
+          <span class="col-pip pip-review"></span>
+          In Review
+          <span class="col-num" id="cntReview">0</span>
+        </div>
+
+        <div
+          class="col-body"
+          id="listReview"
+          data-dropzone="review"
+          ondragover="event.preventDefault()"
+          ondrop="handleDrop(event)"
+        >
+          <p class="empty-note" id="emptyReview">
+            Search a repo to load issues.
+          </p>
+        </div>
+
+        <div class="col-foot hidden" id="footReview">
+          <button class="load-more-btn" id="loadMoreReview">Load more</button>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="col-head">
+          <span class="col-pip pip-closed"></span>
+          Closed
+          <span class="col-num" id="cntClosed">0</span>
+        </div>
+
+        <div
+          class="col-body"
+          id="listClosed"
+          data-dropzone="closed"
+          ondragover="event.preventDefault()"
+          ondrop="handleDrop(event)"
+        >
+          <p class="empty-note" id="emptyClosed">
+            Search a repo to load issues.
+          </p>
+        </div>
+
+        <div class="col-foot hidden" id="footClosed">
+          <button class="load-more-btn" id="loadMoreClosed">Load more</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="panel">
+        <button id="panelClose" class="panel-close">← Back</button>
+
+        <div class="panel-top">
+          <span id="pNumber" class="p-num"></span>
+          <span id="pState" class="p-state"></span>
+        </div>
+
+        <h2 id="pTitle"></h2>
+        <div id="pAuthor" class="p-author"></div>
+        <div id="pLabels" class="p-labels"></div>
+        <div id="pAssignees" class="p-assignees"></div>
+        <p id="pBody" class="p-body"></p>
+
+        <div class="panel-foot">
+          <span id="pComments"></span>
+          <a id="pLink" target="_blank" rel="noopener noreferrer"
+            >View on GitHub ↗</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <template id="cardTpl">
+      <div class="card" draggable="true">
+        <div class="card-top">
+          <span class="c-num"></span>
+          <span class="c-dot"></span>
+        </div>
+
+        <div class="c-title"></div>
+        <div class="c-labels"></div>
+        <div class="c-foot">
+          <span class="c-assignee"></span>
+          <span class="c-comments"></span>
+        </div>
+      </div>
+    </template>
+
+    <template id="skelTpl">
+      <div class="card skel">
+        <div class="sk sk-title"></div>
+        <div class="sk sk-short"></div>
+        <div class="sk-row">
+          <div class="sk sk-tag"></div>
+          <div class="sk sk-tag"></div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
